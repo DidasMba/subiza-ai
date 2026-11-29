@@ -62,6 +62,17 @@ Apportez l'original, ou envoyez une photo nette sur WhatsApp pour une commande
 à distance. Certains produits se vendent sans ordonnance : demandez à notre
 pharmacien si vous avez un doute.
 
+### Cosmétiques
+Nous vendons aussi des produits cosmétiques : soins de la peau, crèmes, savons
+et produits d'hygiène. Demandez-nous la disponibilité et le prix d'un produit
+précis.
+
+### Médicaments contre la douleur, la fièvre et l'inflammation
+Ce sont les médicaments les plus demandés. Avant de conseiller un médicament,
+le pharmacien demande toujours l'âge et le poids de la personne, car la dose en
+dépend. L'assistant ne donne jamais de dose : préparez l'âge et le poids, et un
+pharmacien vous répondra.
+
 ### Parler au pharmacien
 Pour toute question sur l'usage d'un médicament, le dosage, les effets
 secondaires, les interactions entre médicaments ou des symptômes, parlez
