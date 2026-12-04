@@ -76,5 +76,5 @@ pharmacien vous répondra.
 ### Parler au pharmacien
 Pour toute question sur l'usage d'un médicament, le dosage, les effets
 secondaires, les interactions entre médicaments ou des symptômes, parlez
-directement à notre pharmacien de garde. Appelez-nous au +243 XX XXX XXXX ou
+directement à notre pharmacien de garde. Appelez-nous au +243 99 366 361 ou
 passez à la pharmacie. Commandes WhatsApp : même numéro, de 8 h à 20 h.
