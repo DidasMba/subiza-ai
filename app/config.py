@@ -65,6 +65,19 @@ THINKING_LEVEL = _env_str("THINKING_LEVEL", "low")
 MAX_MESSAGE_CHARS = _env_int("MAX_MESSAGE_CHARS", 1000)
 MAX_HISTORY_TURNS = _env_int("MAX_HISTORY_TURNS", 6)  # earlier turns sent to Gemini
 
+# Questions per minute that may reach Gemini, per server instance (0 = no limit).
+# Per client protects the other customers; the total protects the quota and the bill.
+# Keep the total under your Gemini quota: the free tier allowed 15 requests per
+# minute for gemini-3.5-flash-lite when tested (17 December 2026).
+RATE_LIMIT_PER_CLIENT = _env_int("RATE_LIMIT_PER_CLIENT", 6)
+RATE_LIMIT_TOTAL = _env_int("RATE_LIMIT_TOTAL", 12)
+
+# Model Armor (off when empty): the full name of a template, like
+# projects/PROJECT_ID/locations/us-central1/templates/subiza-shield
+MODEL_ARMOR_TEMPLATE = os.environ.get("MODEL_ARMOR_TEMPLATE") or None
+# Let Model Armor detect the language of each message (Kinyarwanda, French...).
+MODEL_ARMOR_MULTI_LANGUAGE = _env_str("MODEL_ARMOR_MULTI_LANGUAGE", "true").lower() == "true"
+
 LOG_LEVEL = _env_str("LOG_LEVEL", "INFO")
 
 # Language of the fixed texts (chat widget, "busy" and "not sure" replies):

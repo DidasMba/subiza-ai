@@ -40,6 +40,15 @@ TEXTS = {
                 "Sorry, I'm having trouble answering right now. Please try again in a "
                 "minute, or call the pharmacy and our team will help you directly."
             ),
+            "rate_limited_reply": (
+                "You're sending messages faster than I can answer. Please wait a "
+                "minute and try again, or call the pharmacy."
+            ),
+            "blocked_reply": (
+                "I can't help with that request here. For any question about "
+                "medicines or your health, please call the pharmacy and speak "
+                "with our pharmacist."
+            ),
         },
     },
     "fr": {
@@ -76,6 +85,15 @@ TEXTS = {
             "busy_reply": (
                 "Désolé, je n'arrive pas à répondre pour le moment. Réessayez dans une "
                 "minute, ou appelez la pharmacie : notre équipe vous aidera directement."
+            ),
+            "rate_limited_reply": (
+                "Vous envoyez des messages plus vite que je ne peux répondre. "
+                "Attendez une minute et réessayez, ou appelez la pharmacie."
+            ),
+            "blocked_reply": (
+                "Je ne peux pas traiter cette demande ici. Pour toute question sur "
+                "les médicaments ou votre santé, appelez la pharmacie et parlez à "
+                "notre pharmacien."
             ),
         },
     },

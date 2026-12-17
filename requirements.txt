@@ -1,5 +1,6 @@
 fastapi==0.115.0
 uvicorn[standard]==0.30.6
 google-genai==2.33.0
+google-cloud-modelarmor==0.7.5
 numpy==1.26.4
 python-dotenv==1.0.1

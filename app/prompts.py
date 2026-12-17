@@ -46,6 +46,12 @@ NO_MATCH_REPLY = _FIXED["no_match_reply"]
 # Sent when Gemini can't be reached (rate limit, outage, timeout).
 BUSY_REPLY = _FIXED["busy_reply"]
 
+# Sent, without calling Gemini, when a client or the server is over its rate limit.
+RATE_LIMITED_REPLY = _FIXED["rate_limited_reply"]
+
+# Sent when Model Armor flags the question or Gemini's reply.
+BLOCKED_REPLY = _FIXED["blocked_reply"]
+
 _SPEAKERS = {"user": "Customer", "assistant": "Assistant"}
 
 

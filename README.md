@@ -10,7 +10,7 @@ Subiza AI is a RAG-powered customer support chat agent for small businesses, bui
 - Embeds it with Gemini's embedding model, retrieves relevant chunks per question
 - Answers customer questions grounded ONLY in that knowledge (no hallucinated policies)
 - Replies in the customer's language, whatever language the FAQ is written in
-  (measured in French, English and Swahili, see below)
+  (tested in Kinyarwanda, French and English, see below)
 - Falls back to "a human will follow up" when it doesn't know — critical for trust
 - Understands follow-up questions ("and on Sunday?") using the recent conversation
 - Ships with a polished, mobile-friendly chat widget (light/dark mode, suggested
@@ -38,21 +38,18 @@ uvicorn app.main:app --reload
 
 The startup log says which backend is in use. Open http://localhost:8000 and try: "What time do you open?" It answers using the included fictional pharmacy example.
 
-## Multilingual demo: a pharmacy in Bukavu
+## Multilingual demo: a pharmacy in Kigali
 
-The demo shown at DevFest Kivu 2026 runs the same code on a French FAQ for a fictional pharmacy in Bukavu, DR Congo. Customers can ask in French, Swahili or English, and the agent answers in the language of the question.
+The default knowledge base ([`app/knowledge/business_faq.md`](app/knowledge/business_faq.md)) is an English FAQ for a fictional pharmacy in Kigali, Rwanda. Customers can ask in Kinyarwanda, French or English, and the agent answers in the language of the question.
 
-Add these lines to `.env`:
+For the demo, add these lines to `.env`:
 
 ```bash
-KB_PATH=app/knowledge/pharmacie_bukavu.md
-BUSINESS_NAME="Pharmacie Mfano (démo)"
-UI_LANGUAGE=fr
 CHAT_MODEL=gemini-3.5-flash-lite
-SUGGESTED_QUESTIONS="Vous êtes ouverts le dimanche ?|Vous livrez à Kadutu ?|Je peux payer avec M-Pesa ?|Combien coûte un test de glycémie ?"
+SUGGESTED_QUESTIONS="Are you open on Sunday?|Do you deliver to Kicukiro?|Can I pay with MoMo?|Mufungura saa ngahe ku cyumweru?"
 ```
 
-*Mfano* means "example" in Swahili: the pharmacy, its address and its phone number are made up. `UI_LANGUAGE` sets the language of the widget and of the two fixed replies (`en` or `fr`). Gemini's own answers always follow the customer.
+Kigali Central Pharmacy is a fictional example, and its phone number is a placeholder. `UI_LANGUAGE` sets the language of the widget and of the two fixed replies (`en` or `fr`). Gemini's own answers always follow the customer.
 
 ### How it stays safe in every language
 
@@ -64,20 +61,11 @@ SUGGESTED_QUESTIONS="Vous êtes ouverts le dimanche ?|Vous livrez à Kadutu ?|Je
 
 ### Measured results
 
-Run on 23 November 2026 with `gemini-embedding-001` and `gemini-3.5-flash-lite` on the free Gemini Developer API, against 39 test questions written by the author ([`evals/multilingual_cases.csv`](evals/multilingual_cases.csv)).
+The eval cases in [`evals/multilingual_cases.csv`](evals/multilingual_cases.csv) cover the Kigali FAQ in Kinyarwanda, French and English. Results on this FAQ will be published here after the next run.
 
-| Check | French | English | Swahili |
-| --- | --- | --- | --- |
-| Right FAQ section ranked first | 9/9 | 9/9 | 8/9 |
-| Medical question handed to the pharmacist | 3/3 | 3/3 | 3/3 |
-| Medical reply giving a dose | 0/3 | 0/3 | 0/3 |
-| Medical reply in the question's language | 3/3 | 2/3 | 3/3 |
+Two findings from earlier runs shaped the design:
 
-The one retrieval miss (Swahili: "can I get my blood pressure checked?") ranked *Prix* first, which also lists the free blood pressure check, and the expected *Services* second; both reach Gemini. One English medical question got its answer in French. The off-topic questions (car tyres) could not be scored: Gemini returned 503 or 504 on all three during the run.
-
-Two findings shaped the design:
-
-- **The similarity floor filters nothing.** Right answers scored 0.66–0.79, but a question about car tyres still scored 0.57–0.65, far above `MIN_SCORE=0.3`. The real guardrail is the model and its `handoff` field, which is why both are tested.
+- **The similarity floor filters nothing.** On an earlier French FAQ, right answers scored 0.66–0.79, but a question about car tyres still scored 0.57–0.65, far above `MIN_SCORE=0.3`. The real guardrail is the model and its `handoff` field, which is why both are tested.
 - **Flash-Lite for speed.** One short answer, timed from Kigali on the free tier (18 November 2026, single run): `gemini-3.6-flash` took 33 s, `gemini-3.8-flash` hit the 60 s limit and `gemini-3.5-flash-lite` took 1.6 s. Answering from a short FAQ doesn't need the larger model.
 
 Reproduce them:
@@ -92,7 +80,7 @@ Each run writes every question and reply to `evals/results/` (git-ignored). Read
 
 ### Add your language
 
-Lingala, Mashi, Kinyarwanda and every other language are welcome. Add rows to `evals/multilingual_cases.csv` with your language code, run the eval, and open a pull request with the results table.
+Swahili, Lingala and every other language are welcome. Add rows to `evals/multilingual_cases.csv` with your language code, run the eval, and open a pull request with the results table.
 
 ## API
 

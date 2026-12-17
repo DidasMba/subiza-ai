@@ -6,11 +6,13 @@ import uuid
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import config, gemini, i18n
 from app.agent import create_agent
+from app.prompts import RATE_LIMITED_REPLY
+from app.ratelimit import RateLimiter, client_id
 from app.schemas import ChatRequest, ChatResponse, WidgetInfo
 
 logging.basicConfig(
@@ -31,6 +33,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Subiza AI", version="1.2.0", lifespan=lifespan)
+app.state.limiter = RateLimiter(config.RATE_LIMIT_PER_CLIENT, config.RATE_LIMIT_TOTAL)
 
 
 @app.middleware("http")
@@ -49,7 +52,13 @@ async def log_requests(request: Request, call_next):
 
 
 @app.post("/chat", response_model=ChatResponse)
-def chat(req: ChatRequest, request: Request) -> ChatResponse:
+def chat(req: ChatRequest, request: Request):
+    client = client_id(request)
+    if not request.app.state.limiter.allow(client):
+        # Refused before any Gemini call, so a flood costs nothing.
+        logger.warning("Rate limit reached for %s", client)
+        reply = ChatResponse(reply=RATE_LIMITED_REPLY, handed_off=False, sources=[])
+        return JSONResponse(reply.model_dump(), status_code=429)
     return request.app.state.agent.answer(req.message, req.history)
 
 

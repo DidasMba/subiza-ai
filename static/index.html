@@ -602,7 +602,8 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: question, history }),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // 429 carries a polite "slow down" reply: show it like any answer.
+      if (!res.ok && res.status !== 429) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const turn = {
         role: 'assistant',
